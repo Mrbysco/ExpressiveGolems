@@ -37,7 +37,7 @@ public class SnowGolemFaceLayer extends RenderLayer<SnowGolemRenderState, SnowGo
 						.submitModel(
 								this.getParentModel(), renderState, poseStack, FACE_RENDER_TYPE,
 								packedLight, OverlayTexture.NO_OVERLAY, -1, null,
-								renderState.outlineColor, null
+								renderState.outlineColor
 						);
 			}
 		}

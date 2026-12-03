@@ -31,13 +31,12 @@ public abstract class SnowGolemRendererMixin extends MobRenderer<SnowGolem, Snow
 			at = @At("TAIL"))
 	private void ExpressiveGolems$init(EntityRendererProvider.Context context, CallbackInfo ci) {
 		this.addLayer(new SnowGolemFaceLayer(this));
-
 	}
 
 	@Inject(method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/SnowGolemRenderState;)Lnet/minecraft/resources/Identifier;",
 			at = @At("HEAD"), cancellable = true)
-	private void ExpressiveGolems$getTexture(SnowGolemRenderState renderState, CallbackInfoReturnable<Identifier> cir) {
-		GolemFace face = renderState.getRenderData(ClientHandler.GOLEM_FACE);
+	private void ExpressiveGolems$getTexture(SnowGolemRenderState state, CallbackInfoReturnable<Identifier> cir) {
+		GolemFace face = state.getRenderData(ClientHandler.GOLEM_FACE);
 		if (face != null && face != GolemFace.DEFAULT)
 			cir.setReturnValue(BLANK_TEXTURE);
 	}
